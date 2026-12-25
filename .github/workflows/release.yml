@@ -1,0 +1,78 @@
+# A v* tag (v0.1.1) publishes every SDK at that version: npm, PyPI and NuGet by trusted publishing (no stored tokens:
+# each registry trusts this workflow, owner shikoda, repo sdk, file release.yml), Go by a go/v* tag. Bump first with
+# scripts/version.sh.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/version.sh --check "${GITHUB_REF_NAME#v}"
+
+  npm:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: typescript
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm ci
+      - run: npm run build
+      - run: npm publish --access public
+
+  pypi:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv build
+        working-directory: python
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          packages-dir: python/dist
+
+  nuget:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.x'
+      - run: dotnet pack csharp/Shikoda -c Release -o out
+      # The nuget.org account name, set as the repository variable NUGET_USER.
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - run: dotnet nuget push "out/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
+
+  go:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: git tag "go/$GITHUB_REF_NAME" && git push origin "go/$GITHUB_REF_NAME"

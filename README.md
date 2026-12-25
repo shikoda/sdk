@@ -60,3 +60,8 @@ Only `index.ts` (TypeScript), `client.go` and `doc.go` (Go) and `ShikodaApi.cs` 
 
 Not in the Python SDK yet: setting an organization's picture (`PUT /v1/organizations/{org}/picture`,
 a raw image body the generator skips).
+
+## Releasing
+
+All four share one version. `scripts/version.sh 0.1.1` sets it everywhere; commit, then push the tag `v0.1.1`. The
+release workflow publishes to npm, PyPI and NuGet (trusted publishing: no tokens) and tags the Go module `go/v0.1.1`.
