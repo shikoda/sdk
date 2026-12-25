@@ -3,7 +3,7 @@
 The [Shikoda Management API](https://docs.shikoda.com/api), generated from its OpenAPI document.
 
 ```sh
-go get github.com/shikoda/shikoda-go
+go get github.com/shikoda/sdk/go
 ```
 
 ```go

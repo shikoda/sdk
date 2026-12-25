@@ -1,4 +1,4 @@
-module github.com/shikoda/shikoda-go
+module github.com/shikoda/sdk/go
 
 go 1.27.1
 

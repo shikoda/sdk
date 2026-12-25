@@ -10,7 +10,7 @@ Make an API key in the app under **Admin → API keys** and keep it in `SHIKODA_
 | --- | --- | --- |
 | TypeScript / JavaScript | `npm install shikoda` | [typescript](typescript) |
 | Python 3.11+ | `pip install shikoda` | [python](python) |
-| Go | `go get github.com/shikoda/shikoda-go` | [go](go) |
+| Go | `go get github.com/shikoda/sdk/go` | [go](go) |
 | C# / .NET | `dotnet add package Shikoda` | [csharp](csharp) |
 
 ## List an organization's screens
