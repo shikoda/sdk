@@ -1,0 +1,7 @@
+node_modules/
+typescript/dist/
+python/dist/
+python/.venv/
+**/bin/
+**/obj/
+.DS_Store

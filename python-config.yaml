@@ -1,0 +1,6 @@
+project_name_override: shikoda
+package_name_override: shikoda
+package_version_override: 0.1.0
+post_hooks:
+  - "ruff check . --fix-only --quiet"
+  - "ruff format . --quiet"

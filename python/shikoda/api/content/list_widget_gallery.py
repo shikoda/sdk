@@ -1,0 +1,155 @@
+from http import HTTPStatus
+from typing import Any
+
+import httpx2
+
+from ...client import AuthenticatedClient, Client
+from ...models.error_model import ErrorModel
+from ...models.list_gallery_output_body import ListGalleryOutputBody
+from ...types import Response
+
+
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/v1/widget-gallery",
+    }
+
+    return _kwargs
+
+
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> ErrorModel | ListGalleryOutputBody:
+    if response.status_code == 200:
+        response_200 = ListGalleryOutputBody.from_dict(response.json())
+
+        return response_200
+
+    response_default = ErrorModel.from_dict(response.json())
+
+    return response_default
+
+
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[ErrorModel | ListGalleryOutputBody]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    *,
+    client: AuthenticatedClient,
+) -> Response[ErrorModel | ListGalleryOutputBody]:
+    """List gallery widgets
+
+     Shikoda's own widgets, the same for every organization. A design places one directly as a widget
+    layer with widgetId shikoda/<name> and widgetVersion 0: it then follows the gallery's latest
+    (screens that follow the latest get its updates). To change one, fork it: create a widget (kind
+    widget) with its document, which is then the organization's own and never changes by itself.
+    Settings of type source name one of the organization's data sources (sourceKind: the kind it
+    expects).
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ErrorModel | ListGalleryOutputBody]
+    """
+
+    kwargs = _get_kwargs()
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+def sync(
+    *,
+    client: AuthenticatedClient,
+) -> ErrorModel | ListGalleryOutputBody | None:
+    """List gallery widgets
+
+     Shikoda's own widgets, the same for every organization. A design places one directly as a widget
+    layer with widgetId shikoda/<name> and widgetVersion 0: it then follows the gallery's latest
+    (screens that follow the latest get its updates). To change one, fork it: create a widget (kind
+    widget) with its document, which is then the organization's own and never changes by itself.
+    Settings of type source name one of the organization's data sources (sourceKind: the kind it
+    expects).
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ErrorModel | ListGalleryOutputBody
+    """
+
+    return sync_detailed(
+        client=client,
+    ).parsed
+
+
+async def asyncio_detailed(
+    *,
+    client: AuthenticatedClient,
+) -> Response[ErrorModel | ListGalleryOutputBody]:
+    """List gallery widgets
+
+     Shikoda's own widgets, the same for every organization. A design places one directly as a widget
+    layer with widgetId shikoda/<name> and widgetVersion 0: it then follows the gallery's latest
+    (screens that follow the latest get its updates). To change one, fork it: create a widget (kind
+    widget) with its document, which is then the organization's own and never changes by itself.
+    Settings of type source name one of the organization's data sources (sourceKind: the kind it
+    expects).
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ErrorModel | ListGalleryOutputBody]
+    """
+
+    kwargs = _get_kwargs()
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    *,
+    client: AuthenticatedClient,
+) -> ErrorModel | ListGalleryOutputBody | None:
+    """List gallery widgets
+
+     Shikoda's own widgets, the same for every organization. A design places one directly as a widget
+    layer with widgetId shikoda/<name> and widgetVersion 0: it then follows the gallery's latest
+    (screens that follow the latest get its updates). To change one, fork it: create a widget (kind
+    widget) with its document, which is then the organization's own and never changes by itself.
+    Settings of type source name one of the organization's data sources (sourceKind: the kind it
+    expects).
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ErrorModel | ListGalleryOutputBody
+    """
+
+    return (
+        await asyncio_detailed(
+            client=client,
+        )
+    ).parsed
